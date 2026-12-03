@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg-obsidian: #0b0d0c;
+    --bg-surface: #121614;
+    --bg-elevated: #171c19;
+    --border-hairline: rgba(255, 255, 255, 0.08);
+    --accent-sage: #34d399;
+    --accent-tungsten: #f59e0b;
+    --text-sand: #f3f1eb;
+    --text-stone: #9ca39b;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-obsidian);
+    color: var(--text-sand);
+  }
+
+  body {
+    overflow-x: hidden;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  /* Custom subtle darkroom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0b0d0c;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(156, 163, 155, 0.24);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(52, 211, 153, 0.45);
+  }
+}
+
+/* Soft smooth darkroom surface cards with zero sharp corner artifacts */
+.glass-panel {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 20px 45px -20px rgba(0, 0, 0, 0.65);
+}
+
+.bg-darkroom-grid {
+  background-image:
+    linear-gradient(to right, rgba(226, 220, 206, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 220, 206, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
