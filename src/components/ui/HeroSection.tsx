@@ -85,10 +85,13 @@ export const HeroSection: React.FC = () => {
             </a>
           </div>
 
-          {/* Clickable 3D Desk Shortcuts */}
+          {/* Domain / Desk Shortcuts */}
           <div className="mt-5 border-t border-white/10 pt-3.5">
             <div className="font-mono text-[10px] uppercase tracking-wider text-stone/80 mb-2">
-              Click any item on the desk (or below) to explore:
+              <span className="md:hidden">Explore by domain:</span>
+              <span className="hidden md:inline">
+                Click any item on the desk (or below) to explore:
+              </span>
             </div>
             <div className="flex flex-wrap gap-1.5">
               {QUICK_ITEMS.map(({ id, icon: Icon }) => {

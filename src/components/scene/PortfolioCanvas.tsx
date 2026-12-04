@@ -48,50 +48,29 @@ class CanvasErrorBoundary extends Component<
   }
 }
 
-export interface PortfolioCanvasProps {
-  mode?: 'full' | 'lite';
-  paused?: boolean;
-  opacity?: number;
-}
-
-export const PortfolioCanvas: React.FC<PortfolioCanvasProps> = ({
-  mode = 'full',
-  paused = false,
-  opacity = 1,
-}) => {
-  const isLite = mode === 'lite';
-
+export const PortfolioCanvas: React.FC = () => {
   return (
     <CanvasErrorBoundary>
       <div
         className="fixed inset-0 z-0 bg-[#0b0d0c]"
         aria-hidden="true"
-        data-render-mode={mode}
+        data-render-mode="full"
       >
-        <div
-          className={`absolute inset-0 ${paused ? 'pointer-events-none' : ''}`}
-          style={{
-            opacity,
-            transition: isLite ? 'opacity 120ms linear' : undefined,
+        <Canvas
+          shadows
+          dpr={[1, 2]}
+          camera={{ position: [-0.3, 1.44, 3.85], fov: 42, near: 0.1, far: 40 }}
+          gl={{
+            antialias: true,
+            powerPreference: 'high-performance',
+            toneMapping: THREE.ACESFilmicToneMapping,
+            toneMappingExposure: 1.08,
           }}
         >
-          <Canvas
-            shadows={!isLite}
-            dpr={isLite ? 1 : [1, 2]}
-            frameloop={isLite && paused ? 'never' : 'always'}
-            camera={{ position: [-0.3, 1.44, 3.85], fov: 42, near: 0.1, far: 40 }}
-            gl={{
-              antialias: !isLite,
-              powerPreference: isLite ? 'default' : 'high-performance',
-              toneMapping: THREE.ACESFilmicToneMapping,
-              toneMappingExposure: 1.08,
-            }}
-          >
-            <SceneLighting />
-            <DeskEnvironment />
-            <CameraRig />
-          </Canvas>
-        </div>
+          <SceneLighting />
+          <DeskEnvironment />
+          <CameraRig />
+        </Canvas>
       </div>
     </CanvasErrorBoundary>
   );

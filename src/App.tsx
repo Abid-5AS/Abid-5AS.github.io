@@ -10,13 +10,13 @@ import { ContactFooter } from './components/ui/ContactFooter';
 export function App() {
   return (
     <SceneProvider>
-      <div className="relative min-h-screen">
-        {/* Adaptive 3D Interactive Desk (Desktop) / Pre-Rendered Desk Backdrop (Mobile) */}
+      <div className="relative min-h-screen bg-[#0b0d0c]">
+        {/* Adaptive 3D Interactive Desk (Desktop) / Static Retina Hero Desk (Mobile) */}
         <AdaptiveBackdrop />
 
-        {/* Subtle vignette for contrast over 3D scene */}
+        {/* Subtle desktop vignette for contrast over 3D scene */}
         <div
-          className="pointer-events-none fixed inset-0 z-[1] bg-gradient-to-t from-[#0b0d0c]/80 via-transparent to-[#0b0d0c]/45"
+          className="hidden lg:block pointer-events-none fixed inset-0 z-[1] bg-gradient-to-t from-[#0b0d0c]/80 via-transparent to-[#0b0d0c]/45"
           aria-hidden="true"
         />
 
