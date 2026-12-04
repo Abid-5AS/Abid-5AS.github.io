@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowUp,
@@ -45,6 +46,8 @@ export const ProjectBentoGrid: React.FC = () => {
 
   useEffect(() => {
     if (!selectedProject && !selectedPhoto) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setSelectedProject(null);
@@ -52,7 +55,10 @@ export const ProjectBentoGrid: React.FC = () => {
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [selectedProject, selectedPhoto]);
 
   const filteredProjects =
@@ -379,45 +385,49 @@ export const ProjectBentoGrid: React.FC = () => {
         </div>
       </div>
 
-      {/* Focused Project Detail Dialog */}
-      <AnimatePresence>
-        {selectedProject && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedProject(null)}
-            role="dialog"
-            aria-modal="true"
-            aria-label={selectedProject.title}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm pointer-events-auto"
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 16, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 12, scale: 0.98 }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl glass-panel bg-[#111614] p-6 sm:p-7"
-            >
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-sage-soft">
-                    <Layers className="h-3.5 w-3.5" />
-                    {selectedProject.index} · {selectedProject.categoryLabel}
-                  </span>
-                  <h3 className="mt-2 text-2xl font-semibold text-sand">
-                    {selectedProject.title}
-                  </h3>
-                </div>
-                <button
-                  type="button"
+      {/* Portal modals to document.body so they sit strictly above ViewfinderHUD (z-40) */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <>
+            {/* Focused Project Detail Dialog */}
+            <AnimatePresence>
+              {selectedProject && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
                   onClick={() => setSelectedProject(null)}
-                  aria-label="Close project details"
-                  className="rounded-xl border border-white/10 p-2 text-stone hover:text-sand hover:border-white/25"
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label={selectedProject.title}
+                  className="fixed inset-0 z-[60] flex items-center justify-center bg-black/75 p-3 sm:p-4 backdrop-blur-sm pointer-events-auto"
                 >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
+                  <motion.div
+                    initial={{ opacity: 0, y: 16, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 12, scale: 0.98 }}
+                    onClick={(e) => e.stopPropagation()}
+                    className="w-full max-w-2xl max-h-[85dvh] overflow-y-auto overscroll-contain rounded-3xl glass-panel bg-[#111614] p-5 sm:p-7"
+                  >
+                    <div className="sticky top-0 z-10 -mx-5 sm:-mx-7 -mt-5 sm:-mt-7 mb-4 flex items-start justify-between gap-4 border-b border-white/10 bg-[#111614]/95 px-5 sm:px-7 pt-5 pb-3.5 backdrop-blur-sm">
+                      <div>
+                        <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-sage-soft">
+                          <Layers className="h-3.5 w-3.5" />
+                          {selectedProject.index} · {selectedProject.categoryLabel}
+                        </span>
+                        <h3 className="mt-2 text-xl sm:text-2xl font-semibold text-sand">
+                          {selectedProject.title}
+                        </h3>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProject(null)}
+                        aria-label="Close project details"
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] text-sand hover:border-white/30"
+                      >
+                        <X className="h-4 w-4" />
+                      </button>
+                    </div>
 
               {selectedProject.screens.length > 0 && (
                 <div className="mt-4">
@@ -524,60 +534,68 @@ export const ProjectBentoGrid: React.FC = () => {
         )}
       </AnimatePresence>
 
-      {/* Darkroom EXIF Photography Lightbox */}
-      <AnimatePresence>
-        {selectedPhoto && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedPhoto(null)}
-            role="dialog"
-            aria-modal="true"
-            aria-label={selectedPhoto.title}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md pointer-events-auto"
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 14, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 10, scale: 0.98 }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-2xl overflow-hidden rounded-3xl glass-panel bg-[#101412]"
-            >
-              <div className="relative aspect-[16/10] w-full">
-                <PhotoPlate photo={selectedPhoto} className="h-full w-full" />
-                <button
-                  type="button"
+            {/* Darkroom EXIF Photography Lightbox */}
+            <AnimatePresence>
+              {selectedPhoto && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
                   onClick={() => setSelectedPhoto(null)}
-                  aria-label="Close photo lightbox"
-                  className="absolute top-3 right-3 rounded-xl border border-white/15 bg-black/60 p-2 text-sand backdrop-blur-md hover:bg-black/80"
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label={selectedPhoto.title}
+                  className="fixed inset-0 z-[60] flex items-center justify-center bg-black/85 p-3 sm:p-4 backdrop-blur-md pointer-events-auto"
                 >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
+                  <motion.div
+                    initial={{ opacity: 0, y: 14, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 10, scale: 0.98 }}
+                    onClick={(e) => e.stopPropagation()}
+                    className="w-full max-w-2xl max-h-[85dvh] overflow-y-auto overscroll-contain rounded-3xl glass-panel bg-[#101412]"
+                  >
+                    <div className="relative aspect-[16/10] w-full">
+                      <PhotoPlate
+                        photo={selectedPhoto}
+                        className="h-full w-full"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setSelectedPhoto(null)}
+                        aria-label="Close photo lightbox"
+                        className="absolute top-3 right-3 flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-black/65 text-sand backdrop-blur-md hover:bg-black/85"
+                      >
+                        <X className="h-4 w-4" />
+                      </button>
+                    </div>
 
-              <div className="p-5 sm:p-6">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <h3 className="text-lg font-semibold text-sand">
-                      {selectedPhoto.title}
-                    </h3>
-                    <p className="font-mono text-xs text-stone">
-                      {selectedPhoto.location}
-                    </p>
-                  </div>
-                  <div className="inline-flex items-center gap-2 rounded-xl border border-amber-400/25 bg-amber-400/10 px-3 py-1.5 font-mono text-[11px] text-amber-200">
-                    <Camera className="h-3.5 w-3.5" />
-                    {selectedPhoto.lens} · {selectedPhoto.aperture} ·{' '}
-                    {selectedPhoto.shutter} · {selectedPhoto.iso}
-                  </div>
-                </div>
-                <p className="mt-3 text-sm text-stone">{selectedPhoto.note}</p>
-              </div>
-            </motion.div>
-          </motion.div>
+                    <div className="p-5 sm:p-6">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                          <h3 className="text-lg font-semibold text-sand">
+                            {selectedPhoto.title}
+                          </h3>
+                          <p className="font-mono text-xs text-stone">
+                            {selectedPhoto.location}
+                          </p>
+                        </div>
+                        <div className="inline-flex items-center gap-2 rounded-xl border border-amber-400/25 bg-amber-400/10 px-3 py-1.5 font-mono text-[11px] text-amber-200">
+                          <Camera className="h-3.5 w-3.5" />
+                          {selectedPhoto.lens} · {selectedPhoto.aperture} ·{' '}
+                          {selectedPhoto.shutter} · {selectedPhoto.iso}
+                        </div>
+                      </div>
+                      <p className="mt-3 text-sm text-stone">
+                        {selectedPhoto.note}
+                      </p>
+                    </div>
+                  </motion.div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </>,
+          document.body
         )}
-      </AnimatePresence>
     </section>
   );
 };
