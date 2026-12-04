@@ -4,15 +4,19 @@ import * as THREE from 'three';
 import { DESK_HOTSPOTS, LIGHTING_PRESETS } from '../../data/portfolio';
 import { useScene } from '../../context/SceneContext';
 
+const _warmColor = new THREE.Color('#ffba75');
+const _neutralColor = new THREE.Color('#fff5ea');
+const _coolColor = new THREE.Color('#cfe4ff');
+const _kelvinResult = new THREE.Color();
+const _bgTarget = new THREE.Color();
+const _rimTarget = new THREE.Color();
+
 function kelvinToColor(kelvin: number): THREE.Color {
   const t = THREE.MathUtils.clamp((kelvin - 2700) / (6500 - 2700), 0, 1);
-  const warm = new THREE.Color('#ffba75');
-  const neutral = new THREE.Color('#fff5ea');
-  const cool = new THREE.Color('#cfe4ff');
   if (t < 0.5) {
-    return warm.lerp(neutral, t * 2);
+    return _kelvinResult.copy(_warmColor).lerp(_neutralColor, t * 2);
   }
-  return neutral.lerp(cool, (t - 0.5) * 2);
+  return _kelvinResult.copy(_neutralColor).lerp(_coolColor, (t - 0.5) * 2);
 }
 
 export const SceneLighting: React.FC = () => {
@@ -41,7 +45,7 @@ export const SceneLighting: React.FC = () => {
 
     if (scene.background instanceof THREE.Color) {
       scene.background.lerp(
-        new THREE.Color(preset.bgColor),
+        _bgTarget.set(preset.bgColor),
         1 - Math.exp(-4 * delta)
       );
     }
@@ -83,10 +87,10 @@ export const SceneLighting: React.FC = () => {
         : hoveredDeskObject
         ? DESK_HOTSPOTS[hoveredDeskObject].accent
         : undefined;
-      const targetColor = new THREE.Color(
+      _rimTarget.set(
         hoveredProjectRef.current?.accent ?? deviceAccent ?? preset.rimColor
       );
-      rimLightRef.current.color.lerp(targetColor, 1 - Math.exp(-5 * delta));
+      rimLightRef.current.color.lerp(_rimTarget, 1 - Math.exp(-5 * delta));
       rimLightRef.current.intensity = THREE.MathUtils.damp(
         rimLightRef.current.intensity,
         deviceAccent || hoveredProjectRef.current ? 2.7 : 1.7,

@@ -1,5 +1,5 @@
 import { SceneProvider } from './context/SceneContext';
-import { PortfolioCanvas } from './components/scene/PortfolioCanvas';
+import { AdaptiveBackdrop } from './components/scene/AdaptiveBackdrop';
 import { ViewfinderHUD } from './components/ui/ViewfinderHUD';
 import { HeroSection } from './components/ui/HeroSection';
 import { ExperienceSection } from './components/ui/ExperienceSection';
@@ -11,8 +11,8 @@ export function App() {
   return (
     <SceneProvider>
       <div className="relative min-h-screen">
-        {/* Persistent 3D Interactive Desk & Studio Gallery Canvas */}
-        <PortfolioCanvas />
+        {/* Adaptive 3D Interactive Desk (Desktop) / Pre-Rendered Desk Backdrop (Mobile) */}
+        <AdaptiveBackdrop />
 
         {/* Subtle vignette for contrast over 3D scene */}
         <div
