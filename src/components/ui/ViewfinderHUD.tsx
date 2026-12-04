@@ -15,29 +15,69 @@ const NAV_ITEMS = [
 export const ViewfinderHUD: React.FC = () => {
   const { hoveredDeskObject } = useScene();
   const [activeSection, setActiveSection] = useState('desk');
+  const navLockUntilRef = React.useRef<number>(0);
+  const navTargetRef = React.useRef<string | null>(null);
 
   useEffect(() => {
-    const elements = NAV_ITEMS.map((item) =>
-      document.getElementById(item.id)
-    ).filter((el): el is HTMLElement => el !== null);
+    const updateActive = () => {
+      const elements = NAV_ITEMS.map((item) =>
+        document.getElementById(item.id)
+      ).filter((el): el is HTMLElement => el !== null);
 
-    if (elements.length === 0) return;
+      if (elements.length === 0) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveSection(visible[0].target.id);
+      const docEl = document.documentElement;
+      const atBottom =
+        window.scrollY + window.innerHeight >= docEl.scrollHeight - 80;
+      const probeY = Math.min(200, window.innerHeight * 0.28);
+
+      if (navTargetRef.current) {
+        const targetId = navTargetRef.current;
+        const targetEl = document.getElementById(targetId);
+        const arrived =
+          Date.now() >= navLockUntilRef.current ||
+          (targetId === 'contact' && atBottom) ||
+          (targetEl !== null &&
+            targetEl.getBoundingClientRect().top <= probeY + 24);
+        if (!arrived) return;
+        navTargetRef.current = null;
+      }
+
+      if (atBottom) {
+        setActiveSection('contact');
+        return;
+      }
+
+      let current = elements[0].id;
+      for (const el of elements) {
+        if (el.getBoundingClientRect().top <= probeY) {
+          current = el.id;
         }
-      },
-      { rootMargin: '-25% 0px -45% 0px', threshold: [0.1, 0.35, 0.6] }
-    );
+      }
+      setActiveSection(current);
+    };
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    const onScrollEnd = () => {
+      navTargetRef.current = null;
+      updateActive();
+    };
+
+    updateActive();
+    window.addEventListener('scroll', updateActive, { passive: true });
+    window.addEventListener('scrollend', onScrollEnd, { passive: true });
+    window.addEventListener('resize', updateActive, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateActive);
+      window.removeEventListener('scrollend', onScrollEnd);
+      window.removeEventListener('resize', updateActive);
+    };
   }, []);
+
+  const handleNavClick = (id: string) => {
+    navTargetRef.current = id;
+    navLockUntilRef.current = Date.now() + 1400;
+    setActiveSection(id);
+  };
 
   const hoveredHotspot = hoveredDeskObject
     ? DESK_HOTSPOTS[hoveredDeskObject]
@@ -78,6 +118,7 @@ export const ViewfinderHUD: React.FC = () => {
                   <a
                     key={item.id}
                     href={`#${item.id}`}
+                    onClick={() => handleNavClick(item.id)}
                     className={`relative rounded-xl px-2.5 py-1 transition-colors ${
                       active
                         ? 'text-sand bg-white/[0.06]'
@@ -105,6 +146,7 @@ export const ViewfinderHUD: React.FC = () => {
                 <a
                   key={item.id}
                   href={`#${item.id}`}
+                  onClick={() => handleNavClick(item.id)}
                   className={`rounded-xl px-2 py-1 whitespace-nowrap transition-colors ${
                     active
                       ? 'text-emerald-200 bg-emerald-400/15'
