@@ -407,9 +407,9 @@ export const ProjectBentoGrid: React.FC = () => {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 12, scale: 0.98 }}
                     onClick={(e) => e.stopPropagation()}
-                    className="w-full max-w-2xl max-h-[85dvh] overflow-y-auto overscroll-contain rounded-3xl glass-panel bg-[#111614] p-5 sm:p-7"
+                    className="flex flex-col w-full max-w-2xl max-h-[85dvh] overflow-hidden rounded-3xl glass-panel bg-[#111614]"
                   >
-                    <div className="sticky top-0 z-10 -mx-5 sm:-mx-7 -mt-5 sm:-mt-7 mb-4 flex items-start justify-between gap-4 border-b border-white/10 bg-[#111614]/95 px-5 sm:px-7 pt-5 pb-3.5 backdrop-blur-sm">
+                    <div className="shrink-0 flex items-start justify-between gap-4 border-b border-white/10 px-5 sm:px-7 py-4 sm:py-5">
                       <div>
                         <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-sage-soft">
                           <Layers className="h-3.5 w-3.5" />
@@ -429,8 +429,9 @@ export const ProjectBentoGrid: React.FC = () => {
                       </button>
                     </div>
 
+                    <div className="flex-1 overflow-y-auto overscroll-contain px-5 sm:px-7 py-5 sm:py-6">
               {selectedProject.screens.length > 0 && (
-                <div className="mt-4">
+                <div>
                   <ProjectShowcaseStage
                     screens={selectedProject.screens}
                     variant={selectedProject.showcaseVariant}
@@ -441,7 +442,11 @@ export const ProjectBentoGrid: React.FC = () => {
                 </div>
               )}
 
-              <p className="mt-4 text-sm sm:text-base leading-relaxed text-stone">
+              <p
+                className={`${
+                  selectedProject.screens.length > 0 ? 'mt-4' : ''
+                } text-sm sm:text-base leading-relaxed text-stone`}
+              >
                 {selectedProject.summary}
               </p>
 
@@ -529,10 +534,11 @@ export const ProjectBentoGrid: React.FC = () => {
                   ))}
                 </div>
               </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                    </div>
+                  </motion.div>
+                </motion.div>
+              )}
+            </AnimatePresence>
 
             {/* Darkroom EXIF Photography Lightbox */}
             <AnimatePresence>
