@@ -103,12 +103,12 @@ interface WallFocusSpec {
 const WALL_FOCUS_DATA: Record<'default' | DeskObjectId, WallFocusSpec> = {
   default: {
     eyebrow: 'STATUS · OPEN TO WORK',
-    headline: 'Available for SWE & Client Work',
+    headline: 'Available for Software Engineering Roles',
     accent: '#34d399',
     rows: [
       { label: 'BASED IN', value: 'Sirajganj, Bangladesh (UTC+6)' },
       { label: 'ENGAGEMENT', value: 'Dhaka · Remote · Relocation · Ethical Teams' },
-      { label: 'ADAPTABILITY', value: 'KMP, Next.js & AI — adopts modern stacks fast' },
+      { label: 'CORE STACK', value: 'Kotlin Multiplatform · Next.js · SQL · Applied NLP' },
     ],
   },
   smartphone: {

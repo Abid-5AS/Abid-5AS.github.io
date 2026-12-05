@@ -98,12 +98,12 @@ export const ProjectBentoGrid: React.FC = () => {
               )}
             </div>
             <h2 className="mt-2 text-2xl sm:text-4xl font-semibold tracking-tight text-sand">
-              Apps, Enterprise Systems & Local AI
+              Software, Systems &amp; Research
             </h2>
             <p className="mt-2 max-w-xl text-sm text-stone">
-              Real product captures across mobile, full-stack enterprise &amp;
-              client web, and fine-tuned LLMs. Click any card for architecture
-              details or source repositories.
+              Product screenshots across mobile apps, enterprise &amp; web
+              systems, and applied NLP research. Select any card for
+              architecture notes or source repositories.
             </p>
           </div>
 

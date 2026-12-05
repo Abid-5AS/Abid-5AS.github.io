@@ -16,13 +16,12 @@ export const ContactFooter: React.FC = () => {
                 04 // Contact
               </div>
               <h2 className="mt-2 text-2xl sm:text-3xl font-semibold text-sand">
-                Open to SWE Roles &amp; Client Work
+                Open to Software Engineering Roles
               </h2>
               <p className="mt-2 max-w-xl text-sm text-stone">
                 Based in Sirajganj, Bangladesh — open to Dhaka, remote, and
-                relocation. Looking for Junior/Associate Software Engineer roles
-                (Mobile, Full-Stack, Applied AI) and selected freelance projects
-                with ethical, halal-aligned teams—adaptable to any modern stack.
+                relocation for Junior / Associate Software Engineer roles and
+                selected engineering engagements with ethical teams.
               </p>
             </div>
 

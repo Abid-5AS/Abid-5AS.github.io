@@ -15,13 +15,13 @@ import {
 export const PROFILE = {
   name: 'Md. Abid Shahriar',
   monogram: 'AS // .me',
-  role: 'Software Engineer · Mobile, Web & Applied AI',
+  role: 'Software Engineer',
   tagline:
-    'Software Engineer building mobile apps, web systems, and practical AI — B.Sc. SWE, IUT.',
+    'Building cross-platform mobile apps, full-stack web systems, and applied NLP software with a focus on clean architecture.',
   aboutParagraphs: [
-    'B.Sc. in Software Engineering graduate from Islamic University of Technology (IUT) with enterprise full-stack and mobile internship experience at Central Depository Bangladesh PLC (CDBL).',
-    'I enjoy building end-to-end products from scratch—across UI, backend, and data—crafting native-feeling mobile apps with Kotlin Multiplatform, Compose, and SwiftUI, shipping web systems and client storefronts, and fine-tuning practical NLP models like BugSum-Qwen-7B. With AI-assisted workflows, I pick up and adapt to new modern stacks quickly as a project demands.',
-    'Open to full-time Junior / Associate Software Engineer roles (Dhaka, remote, or relocation) and selected freelance web or mobile projects with ethical, halal-aligned teams.',
+    'B.Sc. in Software Engineering graduate from Islamic University of Technology (IUT) with full-stack and mobile engineering internship experience at Central Depository Bangladesh PLC (CDBL).',
+    'Focused on building reliable end-to-end systems—from relational database schemas and typed APIs to native-feeling user interfaces—across Kotlin Multiplatform (Jetpack Compose & SwiftUI), TypeScript/Next.js web applications, and fine-tuned NLP models such as BugSum-Qwen-7B.',
+    'Open to full-time Junior / Associate Software Engineer roles (Dhaka, remote, or relocation) and selected engineering engagements with ethical teams.',
   ],
   email: 'abidshahriar@iut-dhaka.edu',
   phone: '+880 1761-216142',
@@ -127,7 +127,6 @@ export const CAPABILITIES: CapabilityGroup[] = [
       'Groq & LM Studio',
       'Python & C / C++ / Java / C#',
       'Git & Automated Testing',
-      'AI-Assisted Rapid Stack Adoption',
     ],
   },
 ];
@@ -137,7 +136,7 @@ export const EDUCATION: EducationItem[] = [
     degree: 'B.Sc. in Software Engineering (CSE Dept.)',
     institution: 'Islamic University of Technology (IUT), Gazipur',
     period: 'Graduated 2026',
-    note: 'SWE 4790 Industrial Internship at CDBL',
+    note: 'Core Coursework: Database Systems, Software Architecture, Algorithms, Web Engineering, Machine Learning',
   },
   {
     degree: 'Higher Secondary Certificate (HSC)',
@@ -146,7 +145,7 @@ export const EDUCATION: EducationItem[] = [
   },
   {
     degree: 'Secondary School Certificate (SSC)',
-    institution: 'BL Government High School',
+    institution: 'B.L. Government High School, Sirajganj',
     period: '2019',
   },
 ];
