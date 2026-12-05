@@ -43,7 +43,7 @@ export const HeroSection: React.FC = () => {
           <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-sage-soft">
             <span className="inline-flex items-center gap-1.5">
               <Code2 className="h-3.5 w-3.5" />
-              B.Sc. SWE · IUT (Batch &apos;21) · Ex-Intern @ CDBL
+              Software Engineer · B.Sc. SWE, IUT
             </span>
           </div>
 

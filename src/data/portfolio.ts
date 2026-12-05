@@ -19,7 +19,7 @@ export const PROFILE = {
   tagline:
     'Software Engineer building mobile apps, web systems, and practical AI — B.Sc. SWE, IUT.',
   aboutParagraphs: [
-    "B.Sc. in Software Engineering graduate from Islamic University of Technology (IUT, Batch '21) with enterprise full-stack and mobile internship experience at Central Depository Bangladesh Limited (CDBL).",
+    'B.Sc. in Software Engineering graduate from Islamic University of Technology (IUT) with enterprise full-stack and mobile internship experience at Central Depository Bangladesh PLC (CDBL).',
     'I enjoy building end-to-end products from scratch—across UI, backend, and data—crafting native-feeling mobile apps with Kotlin Multiplatform, Compose, and SwiftUI, shipping web systems and client storefronts, and fine-tuning practical NLP models like BugSum-Qwen-7B. With AI-assisted workflows, I pick up and adapt to new modern stacks quickly as a project demands.',
     'Open to full-time Junior / Associate Software Engineer roles (Dhaka, remote, or relocation) and selected freelance web or mobile projects with ethical, halal-aligned teams.',
   ],
@@ -30,7 +30,7 @@ export const PROFILE = {
   portraitSrc: './portrait.jpg',
   cvUrl: './Md_Abid_Shahriar_CV.pdf',
   domain: 'abidshahriar.me',
-  location: "Sirajganj, Bangladesh · B.Sc. SWE, IUT (Batch '21)",
+  location: 'Sirajganj, Bangladesh · B.Sc. SWE, IUT',
 };
 
 export const HIGHLIGHT_METRICS: HighlightMetric[] = [
@@ -61,12 +61,12 @@ export const EXPERIENCE: ExperienceItem[] = [
     index: '01',
     category: 'ENTERPRISE FULL-STACK & MOBILE',
     role: 'Software Engineering Intern',
-    organization: 'Central Depository Bangladesh Limited (CDBL)',
-    location: 'Nikunja-2, Dhaka, Bangladesh',
+    organization: 'Central Depository Bangladesh PLC (CDBL)',
+    location: 'Dhaka, Bangladesh',
     period: 'Sep 2025 – Jan 2026',
     supervisor: 'Application Development & Value Added Services (VAS)',
     bullets: [
-      'Sole intern developer responsible for analyzing official HR leave policies and building an internal Leave Management System (LMS) in Next.js App Router, TypeScript, Tailwind CSS, and Prisma ORM.',
+      'Engineered an internal Leave Management System (LMS) end-to-end in collaboration with VAS and HR stakeholders, translating official HR leave policies into a Next.js App Router, TypeScript, Tailwind CSS, and Prisma ORM web application.',
       'Implemented role-based access control, multi-stage approval workflows, policy validation rules, automated leave accrual/lapse jobs, audit logging, and secure document handling.',
       'Prepared cross-platform backend APIs and initiated Android (Jetpack Compose) and iOS (SwiftUI) mobile extensions aligned with the core web workflows.',
     ],
@@ -136,7 +136,7 @@ export const EDUCATION: EducationItem[] = [
   {
     degree: 'B.Sc. in Software Engineering (CSE Dept.)',
     institution: 'Islamic University of Technology (IUT), Gazipur',
-    period: "Batch '21 · Graduated 2026",
+    period: 'Graduated 2026',
     note: 'SWE 4790 Industrial Internship at CDBL',
   },
   {
@@ -347,7 +347,7 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       'Built in a regulated financial infrastructure environment to digitize leave applications, multi-stage approvals, accrual/lapse automation, audit trails, and secure document handling—with Android & iOS extensions initiated.',
     contribution:
-      'Sole intern developer: gathered HR policy rules directly from stakeholders, modeled relational schemas in Prisma, implemented RBAC & approval workflows, and exposed cross-platform APIs.',
+      'Engineered end-to-end with VAS & HR stakeholders: gathered HR policy rules, modeled relational schemas in Prisma, implemented RBAC & approval workflows, and exposed cross-platform APIs.',
     stack: [
       'Next.js App Router',
       'TypeScript',
@@ -358,7 +358,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     metrics: [
       { label: 'Org', value: 'CDBL (4 Mos)' },
-      { label: 'Role', value: 'Sole Intern Dev' },
+      { label: 'Role', value: 'SWE Intern' },
       { label: 'Scope', value: 'Web + Mobile API' },
     ],
     highlights: [
@@ -369,7 +369,7 @@ export const PROJECTS: ProjectItem[] = [
     links: [],
     isPrivateRepo: true,
     showcaseVariant: 'browser',
-    chromeLabel: 'cdbl-lms.internal',
+    chromeLabel: 'cdbl-lms.internal · Demo Data',
     screens: [
       {
         label: 'HR Dashboard',

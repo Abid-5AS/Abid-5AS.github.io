@@ -14,7 +14,7 @@ export const ExperienceSection: React.FC = () => {
             01 // Industrial Experience
           </div>
           <h2 className="mt-2 text-2xl sm:text-4xl font-semibold tracking-tight text-sand">
-            Enterprise Engineering at CDBL
+            Software Engineering Internship
           </h2>
         </div>
 
