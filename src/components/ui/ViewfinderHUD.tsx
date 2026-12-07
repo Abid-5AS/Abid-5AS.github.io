@@ -95,8 +95,11 @@ export const ViewfinderHUD: React.FC = () => {
                 className="flex items-center gap-2.5 font-mono text-xs font-semibold tracking-wider text-sand hover:text-sage-soft transition-colors whitespace-nowrap"
               >
                 <img
-                  src={PROFILE.portraitSrc}
+                  src={PROFILE.portraitThumbSrc}
                   alt={PROFILE.name}
+                  width={28}
+                  height={28}
+                  decoding="async"
                   className="h-7 w-7 rounded-full border border-white/15 object-cover object-top"
                 />
                 <span>{PROFILE.monogram}</span>

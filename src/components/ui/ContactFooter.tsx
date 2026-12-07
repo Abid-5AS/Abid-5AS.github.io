@@ -87,10 +87,10 @@ export const ContactFooter: React.FC = () => {
               © {new Date().getFullYear()} {PROFILE.name}
             </span>
             <details className="group sm:text-right">
-              <summary className="list-none cursor-pointer text-[11px] text-stone/60 hover:text-stone transition-colors select-none">
+              <summary className="list-none cursor-pointer text-[11px] text-stone/80 hover:text-stone transition-colors select-none">
                 3D Asset Credits (CC-BY 3.0)
               </summary>
-              <p className="mt-1.5 max-w-xl text-[10px] leading-relaxed text-stone/60">
+              <p className="mt-1.5 max-w-xl text-[10px] leading-relaxed text-stone/80">
                 Poly Pizza CC-BY 3.0: Alex Safayan (MacBook, Phone, Keyboard,
                 PC) · Poly by Google (Camera, Plant, Mouse) · jeff cobesign
                 (Desk) · involuntary tsetse (Lamp) · Zsky (Monitor) · Michael

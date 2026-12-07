@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+import React, { Component, useEffect, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
@@ -49,6 +49,17 @@ class CanvasErrorBoundary extends Component<
 }
 
 export const PortfolioCanvas: React.FC = () => {
+  const [tabVisible, setTabVisible] = useState(() =>
+    typeof document === 'undefined' ? true : !document.hidden
+  );
+
+  useEffect(() => {
+    const onVisibilityChange = () => setTabVisible(!document.hidden);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () =>
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+  }, []);
+
   return (
     <CanvasErrorBoundary>
       <div
@@ -57,6 +68,7 @@ export const PortfolioCanvas: React.FC = () => {
         data-render-mode="full"
       >
         <Canvas
+          frameloop={tabVisible ? 'always' : 'never'}
           shadows
           dpr={[1, 2]}
           camera={{ position: [-0.3, 1.44, 3.85], fov: 42, near: 0.1, far: 40 }}

@@ -27,7 +27,8 @@ export const PROFILE = {
   phone: '+880 1761-216142',
   githubUrl: 'https://github.com/Abid-5',
   linkedinUrl: 'https://www.linkedin.com/in/md-abid-shahriar',
-  portraitSrc: './portrait.jpg',
+  portraitSrc: './portrait.webp',
+  portraitThumbSrc: './portrait-thumb.webp',
   cvUrl: './Md_Abid_Shahriar_CV.pdf',
   domain: 'abidshahriar.me',
   location: 'Sirajganj, Bangladesh · B.Sc. SWE, IUT',
@@ -426,13 +427,13 @@ export const PROJECTS: ProjectItem[] = [
     screens: [
       {
         label: 'Storefront',
-        src: './projects/ar-fashion-sports.jpg',
+        src: './projects/ar-fashion-sports.webp',
         alt: 'AR Fashion and Sports storefront hero and collections grid',
       },
     ],
     spanClass: 'col-span-12 lg:col-span-6',
     anchor3D: [4.95, 0.72, -0.35],
-    accentHex: '#e11d48',
+    accentHex: '#fb7185',
   },
   {
     id: 'sakinah',

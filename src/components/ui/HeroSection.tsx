@@ -25,7 +25,7 @@ const QUICK_ITEMS: {
 ];
 
 export const HeroSection: React.FC = () => {
-  const { cameraSettings, triggerDeskObject, setHoveredDeskObject } = useScene();
+  const { triggerDeskObject, setHoveredDeskObject } = useScene();
 
   return (
     <section
@@ -35,9 +35,8 @@ export const HeroSection: React.FC = () => {
       <div className="mx-auto w-full max-w-7xl flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
         {/* Left-anchored smooth glass card leaving desk & wall plaque clear */}
         <motion.div
-          initial={cameraSettings.focusMode ? false : { opacity: 0, y: 18 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55 }}
           className="pointer-events-auto glass-panel max-w-md rounded-3xl bg-[#0d100e]/78 p-5 sm:p-6 backdrop-blur-md"
         >
           <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-sage-soft">

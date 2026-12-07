@@ -599,14 +599,26 @@ export const DeskEnvironment: React.FC = () => {
   const laptopTexture = useMemo(() => createLaptopTexture(), []);
   const phoneTexture = useMemo(() => createPhoneTexture(), []);
 
-  const leftSlats = useMemo(
-    () => Array.from({ length: 14 }, (_, i) => 2.25 + i * 0.092),
+  const allSlats = useMemo(
+    () => [
+      ...Array.from({ length: 14 }, (_, i) => 2.25 + i * 0.092),
+      ...Array.from({ length: 12 }, (_, i) => 6.95 + i * 0.091),
+    ],
     []
   );
-  const rightSlats = useMemo(
-    () => Array.from({ length: 12 }, (_, i) => 6.95 + i * 0.091),
-    []
-  );
+  const slatsMeshRef = useRef<THREE.InstancedMesh>(null);
+
+  useEffect(() => {
+    const mesh = slatsMeshRef.current;
+    if (!mesh) return;
+    const dummy = new THREE.Object3D();
+    allSlats.forEach((x, idx) => {
+      dummy.position.set(x, 0.45, -1.11);
+      dummy.updateMatrix();
+      mesh.setMatrixAt(idx, dummy.matrix);
+    });
+    mesh.instanceMatrix.needsUpdate = true;
+  }, [allSlats]);
 
   const monitorScreenMatRef = useRef<THREE.MeshStandardMaterial>(null);
   const laptopScreenMatRef = useRef<THREE.MeshStandardMaterial>(null);
@@ -678,19 +690,16 @@ export const DeskEnvironment: React.FC = () => {
         <meshStandardMaterial color="#19201d" roughness={0.7} metalness={0.25} />
       </mesh>
 
-      {/* Warm walnut acoustic slat panels bridging desk -> right studio */}
-      {leftSlats.map((x) => (
-        <mesh key={`lslat-${x}`} position={[x, 0.45, -1.11]} castShadow receiveShadow>
-          <boxGeometry args={[0.045, 3.8, 0.035]} />
-          <meshStandardMaterial color="#2b1e15" roughness={0.84} metalness={0.05} />
-        </mesh>
-      ))}
-      {rightSlats.map((x) => (
-        <mesh key={`rslat-${x}`} position={[x, 0.45, -1.11]} castShadow receiveShadow>
-          <boxGeometry args={[0.045, 3.8, 0.035]} />
-          <meshStandardMaterial color="#2b1e15" roughness={0.84} metalness={0.05} />
-        </mesh>
-      ))}
+      {/* Warm walnut acoustic slat panels bridging desk -> right studio (instanced) */}
+      <instancedMesh
+        ref={slatsMeshRef}
+        args={[undefined, undefined, allSlats.length]}
+        castShadow
+        receiveShadow
+      >
+        <boxGeometry args={[0.045, 3.8, 0.035]} />
+        <meshStandardMaterial color="#2b1e15" roughness={0.84} metalness={0.05} />
+      </instancedMesh>
 
       {/* Continuous horizon walnut wall ledge extending desk line rightwards */}
       <group>
